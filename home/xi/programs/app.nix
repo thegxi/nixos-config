@@ -4,7 +4,12 @@
   ...
 }: {
   home.packages = with pkgs; [
-    wechat
+    (wechat.overrideAttrs (old: {
+      src = fetchurl {
+        url = "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.deb";
+        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      };
+    }))
     vlc
     discord
     obsidian
