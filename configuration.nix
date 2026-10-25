@@ -73,6 +73,9 @@
   services.openssh.settings.PermitRootLogin = "yes";
   services.timesyncd.enable = true;
 
+  # 玲珑商店
+  # services.linyaps.enable = true;
+
   # U盘自动加载
   services.udisks2.enable = true;
 

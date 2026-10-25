@@ -65,7 +65,7 @@ in {
         - schema: rime_ice
       menu/page_size: 7
       ascii_composer/switch_key/Shift_L: commit_code
-      ascii_composer/switch_key/Shift_R: commit_code
+      ascii_composer/switch_key/Shift_R: noop
   '';
 
   home.file.".local/share/fcitx5/rime/wubi86.schema.yaml".source = ./rime-data/wubi86.schema.yaml;

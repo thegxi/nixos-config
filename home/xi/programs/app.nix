@@ -4,12 +4,13 @@
   ...
 }: {
   home.packages = with pkgs; [
-    (wechat.overrideAttrs (old: {
-      src = fetchurl {
-        url = "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.deb";
-        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
-      };
-    }))
+    # (wechat.overrideAttrs (old: {
+    #   src = fetchurl {
+    #     url = "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.deb";
+    #     hash = "sha256-oNuMru6NHmz+CqXOWHECcPjXSpD/SSD1Oj/CKqCVb+k=";
+    #   };
+    # }))
+    wechat-uos
     vlc
     discord
     obsidian
