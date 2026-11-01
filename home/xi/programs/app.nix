@@ -1,21 +1,18 @@
 {
   pkgs,
+  pkgs-unstable,
   config,
   ...
 }: {
   home.packages = with pkgs; [
-    # (wechat.overrideAttrs (old: {
-    #   src = fetchurl {
-    #     url = "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.deb";
-    #     hash = "sha256-oNuMru6NHmz+CqXOWHECcPjXSpD/SSD1Oj/CKqCVb+k=";
-    #   };
-    # }))
-    wechat-uos
     vlc
     discord
     obsidian
     spotify
     kdePackages.dolphin
+  ] ++ [
+    # 微信：stable 分支的版本太旧，扫码登录会被腾讯提示"版本太低"，改用 unstable
+    pkgs-unstable.wechat
   ];
 
   # 谷歌浏览器设置 主题

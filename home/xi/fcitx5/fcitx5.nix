@@ -1,7 +1,7 @@
 # --- fcitx5 ---
 # Input method user config: custom Koru Fern theme (generated from the
 # global theme), Rime (rime-ice) input method, Maple Mono font.
-{pkgs, ...}: let
+{pkgs, lib, ...}: let
   # Panel: dark surface with a subdued fern border. Warning colors remain
   # reserved for actual warnings rather than decorative chrome.
   panel-svg = pkgs.writeText "panel.svg" ''
@@ -70,6 +70,13 @@ in {
 
   home.file.".local/share/fcitx5/rime/wubi86.schema.yaml".source = ./rime-data/wubi86.schema.yaml;
   home.file.".local/share/fcitx5/rime/wubi86.dict.yaml".source = ./rime-data/wubi86.dict.yaml;
+
+  # xdg.dataFile deploys store symlinks whose mtimes are the epoch, so rime's
+  # mtime-based cache check never notices edits to default.custom.yaml. Drop
+  # its compiled copy on every activation to force a redeploy.
+  home.activation.rimeRebuildDefault = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    rm -f "$HOME/.local/share/fcitx5/rime/build/default.yaml"
+  '';
 
   # Framework-level input-method switching (normally Ctrl+Space) commits the
   # raw Latin composition instead of the previewed Chinese candidate.

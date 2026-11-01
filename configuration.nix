@@ -26,6 +26,8 @@
     wget
     bluez
     cachix
+    # vpn client
+    openconnect
   ];
   programs.steam.enable = true;
   programs.steam.fontPackages = with pkgs; [source-han-sans];
