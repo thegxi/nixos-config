@@ -154,8 +154,7 @@
 
   # 窗口管理器
   programs.xwayland.enable = true;
-  # Niri
-  programs.niri.enable = true;
+  # Niri(配置见 modules/niri)
   services.displayManager.gdm.enable = true;
   services.gnome.gnome-keyring.enable = true;
   services.xserver.enable = true;

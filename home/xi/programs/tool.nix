@@ -22,6 +22,8 @@
     satty
     # 录制
     wf-recorder
+    # 亮度调节(niri 亮度键绑定)
+    brightnessctl
     # 剪切板
     wl-clipboard
     cliphist

@@ -30,7 +30,6 @@
 
   # 消息通知
   services.swaync.enable = true;
-  services.swayidle.enable = true;
   catppuccin.swaync = {
     enable = true;
     flavor = "mocha";
