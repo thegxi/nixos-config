@@ -3,6 +3,14 @@
 # WM 本身的 config.kdl 由系统级模块 modules/niri 声明式生成(/etc/niri/config.kdl),
 # 这里放锁屏、空闲管理、剪切板历史和配套脚本。
 {pkgs, lib, ...}: {
+  # 应用启动器 fuzzel(Mod+D)
+  programs.fuzzel.enable = true;
+  catppuccin.fuzzel = {
+    enable = true;
+    accent = "mauve";
+    flavor = "mocha";
+  };
+
   # 锁屏(Catppuccin Mocha 配色)
   programs.swaylock = {
     enable = true;
@@ -24,6 +32,9 @@
       line-ver-color = "00000000";
       line-wrong-color = "00000000";
       ignore-empty-password = true;
+      # 空闲时也显示输入指示器(swaylock 1.8 默认隐藏, 导致锁屏看起来一片空白)
+      "indicator-idle-visible" = true;
+      indicator-radius = 100;
     };
   };
 
@@ -34,7 +45,7 @@
     timeouts = [
       {
         timeout = 300;
-        command = "${lib.getExe pkgs.swaylock} -f";
+        command = "$HOME/.config/niri/scripts/lock.sh";
       }
       {
         timeout = 600;
@@ -46,8 +57,8 @@
       }
     ];
     events = {
-      before-sleep = "${lib.getExe pkgs.swaylock} -f";
-      lock = "${lib.getExe pkgs.swaylock} -f";
+      before-sleep = "$HOME/.config/niri/scripts/lock.sh";
+      lock = "$HOME/.config/niri/scripts/lock.sh";
     };
   };
 
@@ -55,6 +66,30 @@
   services.cliphist.enable = true;
 
   # 配套脚本
+  # 锁屏脚本: 用当前壁纸生成模糊+压暗的背景再启动 swaylock。
+  # 依赖通过 runtimeInputs 注入绝对路径, 在 swayidle 的受限 PATH 下也能工作。
+  home.file.".config/niri/scripts/lock.sh" = {
+    source = pkgs.writeShellApplication {
+      name = "swaylock-lock";
+      runtimeInputs = [pkgs.swaylock pkgs.imagemagick];
+      text = ''
+        # 读取 awww 记录的当前壁纸, 生成锁屏背景(模糊 + 压暗, 按 mtime 缓存)
+        wallpaper_state="$HOME/.cache/awww-wallpaper"
+        lock_bg="$HOME/.cache/swaylock-blur.png"
+
+        if [ -r "$wallpaper_state" ]; then
+          read -r img < "$wallpaper_state" || true
+          if [ -n "$img" ] && [ -f "$img" ]; then
+            if [ ! -f "$lock_bg" ] || [ "$img" -nt "$lock_bg" ]; then
+              magick "$img" -blur 0x25 -brightness-contrast -30x0 "$lock_bg" || rm -f "$lock_bg"
+            fi
+            [ -f "$lock_bg" ] && exec swaylock -f -i "$lock_bg"
+          fi
+        fi
+        exec swaylock -f
+      '';
+    } + "/bin/swaylock-lock";
+  };
   home.file.".config/niri/scripts/capture.sh" = {
     source = ./scripts/capture.sh;
     executable = true;

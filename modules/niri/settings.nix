@@ -322,7 +322,7 @@ in {
     {
       key = "Super+Alt+L";
       "hotkey-overlay-title" = "锁屏: swaylock";
-      action = {spawn = ["swaylock" "-f"];};
+      action = {"spawn-sh" = "$HOME/.config/niri/scripts/lock.sh";};
     }
 
     # --- 音量 / 媒体(mpd) ---
