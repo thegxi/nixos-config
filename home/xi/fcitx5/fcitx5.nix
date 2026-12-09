@@ -16,6 +16,19 @@
     buildInputs = [pkgs.librsvg];
   } "rsvg-convert -w 80 -h 80 ${panel-svg} -o $out";
 in {
+  # fcitx5 包自带 XDG autostart, systemd-xdg-autostart-generator 会生成
+  # app-org.fcitx.Fcitx5@autostart.service, 与 hm 的 fcitx5-daemon.service
+  # 抢 DBus 名 org.fcitx.Fcitx5: 开机时随机一方启动失败; rebuild 重启
+  # daemon 时也会因旧 autostart 实例占名而失败, 导致输入法无法恢复
+  # (2026-12-06 排查: 蓝牙键盘断连后中文输入失效的诱因之一)。
+  # 用用户级 Hidden=true 覆盖, 只保留 hm 管理的 unit。
+  xdg.configFile."autostart/org.fcitx.Fcitx5.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Fcitx 5
+    Hidden=true
+  '';
+
   i18n.inputMethod = {
     enable = true;
     type = "fcitx5";

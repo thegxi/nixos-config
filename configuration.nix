@@ -169,10 +169,24 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+    wireplumber.extraConfig."51-bluez-sbc" = {
+      # SBC-XQ (双倍码率的非标准扩展) 在信号弱时反而加剧卡顿,
+      # 回落标准 SBC (2026-12-06 蓝牙杂音排查)。
+      "monitor.bluez.properties" = {
+        "bluez5.enable-sbc-xq" = false;
+      };
+    };
   };
 
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
+
+  # Realtek RTL8852CU 蓝牙适配器: 禁止 USB 自动挂起。
+  # 恢复时 SCO 包丢失/错乱会导致声音卡顿断续 (2026-12-06 排查)。
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0bda", ATTR{idProduct}=="0852", ATTR{power/control}="on"
+  '';
+
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
 

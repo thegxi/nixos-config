@@ -245,6 +245,12 @@ in {
       "open-floating" = true;
     }
 
+    # 网络连接设置 (nm-connection-editor): 浮动
+    {
+      matches = [(props {"app-id" = "nm-connection-editor";})];
+      "open-floating" = true;
+    }
+
     # 密码管理器: 禁止录屏/屏幕共享, 防泄密
     {
       matches = [(props {"app-id" = raw "^org\\.keepassxc\\.KeePassXC$";})];

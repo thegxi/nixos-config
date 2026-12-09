@@ -1,6 +1,6 @@
 _: {
   imports = [
-    ./mpd.nix
+    ./musikcube.nix
     ./go-musicfox.nix
   ];
 }

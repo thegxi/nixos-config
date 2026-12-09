@@ -7,12 +7,15 @@ _: {
     };
 
     settings = {
-      background = "#171E1A";
-      foreground = "#D2DCD0";
-      cursor = "#8FBF88";
-      cursor_text_color = "#171E1A";
-      selection_background = "#334936";
-      selection_foreground = "#DEE7D5";
+      # Gruvbox Dark 主题 (morhetz/gruvbox, kitty-themes 官方配色)
+      background = "#282828";
+      # 背景透明度(kitty 原生: 只透背景, 文字保持不透明)
+      background_opacity = "0.85";
+      foreground = "#ebdbb2";
+      cursor = "#928374";
+      cursor_text_color = "#282828";
+      selection_background = "#3c3836";
+      selection_foreground = "#928374";
 
       window_padding_width = 15;
       scrollback_lines = 10000;
@@ -22,23 +25,23 @@ _: {
       cursor_shape = "beam";
       cursor_blink_interval = 0;
 
-      color0 = "#222D26";
-      color1 = "#CC8F88";
-      color2 = "#8FBF88";
-      color3 = "#E6D87A";
-      color4 = "#8EAAB8";
-      color5 = "#B39BB5";
-      color6 = "#88B8AB";
-      color7 = "#D2DCD0";
+      color0 = "#282828";
+      color1 = "#cc241d";
+      color2 = "#98971a";
+      color3 = "#d79921";
+      color4 = "#458588";
+      color5 = "#b16286";
+      color6 = "#689d6a";
+      color7 = "#a89984";
 
-      color8 = "#526457";
-      color9 = "#DDA39A";
-      color10 = "#B4D6A2";
-      color11 = "#F5E9A6";
-      color12 = "#ACC3CE";
-      color13 = "#CAB5CA";
-      color14 = "#A6D0C2";
-      color15 = "#E1E8DB";
+      color8 = "#928374";
+      color9 = "#fb4934";
+      color10 = "#b8bb26";
+      color11 = "#fabd2f";
+      color12 = "#83a598";
+      color13 = "#d3869b";
+      color14 = "#8ec07c";
+      color15 = "#928374";
     };
   };
 }

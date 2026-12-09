@@ -1,1 +1,4 @@
 .luarc.json
+
+# nix build 输出的符号链接(nixos-rebuild build 自动创建)
+result

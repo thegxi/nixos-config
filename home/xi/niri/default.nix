@@ -2,7 +2,7 @@
 #
 # WM 本身的 config.kdl 由系统级模块 modules/niri 声明式生成(/etc/niri/config.kdl),
 # 这里放锁屏、空闲管理、剪切板历史和配套脚本。
-{pkgs, lib, ...}: {
+{pkgs, lib, config, ...}: {
   # 应用启动器 fuzzel(Mod+D)
   programs.fuzzel.enable = true;
   catppuccin.fuzzel = {
@@ -39,13 +39,15 @@
   };
 
   # 空闲管理: 5 分钟锁屏 -> 10 分钟关屏 -> 30 分钟挂起
-  # 注意: swayidle 通过 sh -c 执行命令, PATH 里只有 bash, 必须用绝对路径
+  # 注意: swayidle 通过 sh -c 执行命令, PATH 里只有 bash, 必须用绝对路径;
+  # 且不能用 $HOME(hm 渲染成 '$HOME/...', systemd 260 起将其解析为非法
+  # 变量名, 参数错位导致 swayidle 启动即崩 —— 2026-12-06 排查)。
   services.swayidle = {
     enable = true;
     timeouts = [
       {
         timeout = 300;
-        command = "$HOME/.config/niri/scripts/lock.sh";
+        command = "${config.home.homeDirectory}/.config/niri/scripts/lock.sh";
       }
       {
         timeout = 600;
@@ -57,8 +59,8 @@
       }
     ];
     events = {
-      before-sleep = "$HOME/.config/niri/scripts/lock.sh";
-      lock = "$HOME/.config/niri/scripts/lock.sh";
+      before-sleep = "${config.home.homeDirectory}/.config/niri/scripts/lock.sh";
+      lock = "${config.home.homeDirectory}/.config/niri/scripts/lock.sh";
     };
   };
 

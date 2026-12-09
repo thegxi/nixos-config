@@ -20,7 +20,7 @@
 
     # CookNxivim 配置完整版
     CookNixvim = {
-      url = "github:Youthdreamer/CookNixvim";
+      url = "github:thegxi/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

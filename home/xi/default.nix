@@ -9,6 +9,7 @@
     ./programs
     ./terminal
     ./niri
+    ./waybar
     ./browser
     ./fcitx5
     ./rofi

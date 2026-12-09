@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# 壁纸选择器: rofi 网格预览 ~/.config/wallpaper/image, 选中后交给 awww 显示
+# 壁纸选择器: rofi 网格预览 ~/.config/wallpaper, 选中后交给 awww 显示
 set -euo pipefail
 
-WALL_DIR="$HOME/.config/wallpaper/image"
+WALL_DIR="$HOME/.config/wallpaper"
 THUMB_DIR="$HOME/.cache/wallpaper-thumbs"
 STATE_FILE="$HOME/.cache/awww-wallpaper"
 
