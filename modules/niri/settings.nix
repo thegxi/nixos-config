@@ -83,7 +83,7 @@ in {
       scale = 1;
       transform = "normal";
       position = props {
-        x = 3840;
+        x = 3072;
         y = 0;
       };
     };
