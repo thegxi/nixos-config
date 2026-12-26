@@ -67,13 +67,23 @@ in {
   };
 
   outputs = {
-    # 外接显示器, 放在笔记本内屏右侧(x=1080); 名称可用 wlr-randr 查看
+    # 左侧主屏
+    "DP-1" = {
+      mode = "3840x2160@120.000";
+      scale = 1.25;
+      transform = "normal";
+      position = props {
+        x = 0;
+        y = 0;
+      };
+    };
+    # 右侧副屏
     "HDMI-A-1" = {
       mode = "1920x1080@60.000";
       scale = 1;
       transform = "normal";
       position = props {
-        x = 1080;
+        x = 3840;
         y = 0;
       };
     };
