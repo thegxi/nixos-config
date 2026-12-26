@@ -18,7 +18,7 @@
 
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
-    # CookNxivim 配置完整版
+    # CookNixvim 配置完整版
     CookNixvim = {
       url = "github:thegxi/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";
