@@ -1,6 +1,7 @@
 {
   lib,
   pkgs,
+  pkgs-unstable,
   ...
 }: {
   imports = [
@@ -10,6 +11,13 @@
 
   nix.settings.trusted-users = ["root" "xi"];
   nixpkgs.config.allowUnfree = true;
+  # 26.05 的 cloud-hypervisor 53.1 被标记为不安全 (CVE-2026-149223),
+  # 而 libvirtd 的 virtchd 服务无条件依赖它; 用 unstable 的 55.0 (已修复) 替代
+  nixpkgs.overlays = [
+    (final: prev: {
+      cloud-hypervisor = pkgs-unstable.cloud-hypervisor;
+    })
+  ];
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
   environment.systemPackages = with pkgs; [
