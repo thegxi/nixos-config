@@ -19,12 +19,16 @@ _: {
   # (2026-12-06 排查, 参考 WebKit bug 254325)。
   environment.sessionVariables.JSC_useJIT = "0";
 
+  # 不在这里配置静态系统代理: autoStart = false 时开机没有 clash 监听 7897,
+  # 静态代理会让浏览器/终端一直指向一个不存在的代理端口 (proxy refusing connections)。
+  # 需要代理时在 clash-verge 里手动打开"系统代理"开关 (它会在运行时设置/退出时还原
+  # gsettings 代理), 或依赖 tunMode 透明代理。
   # Configure network proxy if necessary
   # 系统级代理设置
-  networking.proxy = {
-    default = "http://127.0.0.1:7897";
-    httpProxy = "http://127.0.0.1:7897";
-    httpsProxy = "http://127.0.0.1:7897";
-    noProxy = "localhost,127.0.0.1,::1,*.local";
-  };
+  #networking.proxy = {
+  #  default = "http://127.0.0.1:7897";
+  #  httpProxy = "http://127.0.0.1:7897";
+  #  httpsProxy = "http://127.0.0.1:7897";
+  #  noProxy = "localhost,127.0.0.1,::1,*.local";
+  #};
 }
