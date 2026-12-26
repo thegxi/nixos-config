@@ -92,6 +92,14 @@
   # networking
   networking.hostName = "aorus";
   networking.networkmanager.enable = true;
+  # 固定公共 DNS: 路由器 (192.168.31.1) 的 IPv4 DNS 无响应, 而 clash TUN 的
+  # dns-hijack 对发往局域网网关的查询也不应答, 导致每次解析都要等 5s×2 超时
+  # 才回落到 IPv6 链路本地 DNS, 总耗时 ~10s (plenary/leetcode.nvim 10s 超时即由此触发)。
+  # 223.5.5.5/119.29.29.29 直连 <1ms, 且无论 clash TUN 是否运行都可用。
+  networking.nameservers = [ "223.5.5.5" "119.29.29.29" ];
+  # openresolv 把 networking.nameservers 注册为 metric=1 的 "static" 接口, 排序在
+  # NetworkManager (metric 0) 之后。把 static 加入 interface_order 使其排在最前。
+  networking.resolvconf.extraConfig = "interface_order='lo lo[0-9]* static'";
   networking.firewall.allowedTCPPorts = [
     5900
   ];
